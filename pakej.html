@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/v3.css">
 </head>
 <body data-page="pakej">
 <div class="note-bar" data-en='Design concept for a proposal, not the official website. Current website: <a href="https://amartrips.com/" target="_blank" rel="noopener">amartrips.com</a>'>Konsep reka bentuk untuk cadangan, bukan laman rasmi. Laman semasa: <a href="https://amartrips.com/" target="_blank" rel="noopener">amartrips.com</a></div>
@@ -42,29 +43,32 @@
 </header>
 
 <main id="top">
-<section class="page-hd ">
+
+<section class="hero-pk">
   <div class="wrap">
     <div>
       <p class="crumb"><a href="index.html" data-en="Home">Utama</a> / <span data-en="Packages">Pakej</span></p>
       <h1 data-en="Group packages">Pakej kumpulan</h1>
       <p class="lead" data-en="Price per adult, including flights, hotels, halal meals and tipping. Filter by destination, budget and length, or compare up to three packages.">Harga seorang dewasa, termasuk penerbangan, hotel, makanan halal dan tipping. Tapis ikut destinasi, bajet dan tempoh, atau banding sehingga tiga pakej.</p>
+      <p class="count big" id="count" aria-live="polite"></p>
     </div>
-    <p class="count big" id="count" aria-live="polite"></p>
+    <div class="fan" id="pk-fan"><img alt=""><img alt=""><img alt=""></div>
   </div>
 </section>
-
 <section id="pakej" class="list-sec">
   <div class="wrap">
-    <div class="fbar">
-      <label class="ff grow"><span data-en="Search">Cari</span><input id="f-q" type="search" placeholder="cth. Fuji, Cappadocia, Sapa" autocomplete="off"></label>
-      <label class="ff"><span data-en="Destination">Destinasi</span><select id="f-dest"><option value="all" data-en="All">Semua</option></select></label>
-      <label class="ff"><span data-en="Length">Tempoh</span><select id="f-len"><option value="all" data-en="Any">Semua</option><option value="short" data-en="5–6 days">5–6 hari</option><option value="mid" data-en="7–8 days">7–8 hari</option><option value="long" data-en="9 days or more">9 hari ke atas</option></select></label>
-      <label class="ff"><span data-en="Sort by">Susun ikut</span><select id="f-sort"><option value="price" data-en="Lowest price">Harga terendah</option><option value="price-d" data-en="Highest price">Harga tertinggi</option><option value="save" data-en="Biggest saving">Jimat paling banyak</option><option value="days" data-en="Shortest trip">Tempoh terpendek</option></select></label>
-    </div>
-    <div class="filters">
-      <div class="tabs" id="tabs"><button class="on" data-v="all" data-en="All">Semua</button><button data-v="asia" data-en="East Asia & Vietnam">Asia Timur & Vietnam</button><button data-v="mideast" data-en="Middle East & Egypt">Timur Tengah & Mesir</button><button data-v="europe" data-en="Europe & Morocco">Eropah & Maghribi</button></div>
-      <label class="budget"><span data-en="Budget up to">Bajet sehingga</span><input type="range" id="budget" min="3500" max="11500" step="100" value="11500"><b id="budget-v"></b></label>
-      <button class="reset" id="f-reset" data-en="Reset">Set semula</button>
+    <div class="fcard">
+      <div class="fbar">
+        <label class="ff grow"><span data-en="Search">Cari</span><input id="f-q" type="search" placeholder="cth. Fuji, Cappadocia, Sapa" autocomplete="off"></label>
+        <label class="ff"><span data-en="Destination">Destinasi</span><select id="f-dest"><option value="all" data-en="All">Semua</option></select></label>
+        <label class="ff"><span data-en="Length">Tempoh</span><select id="f-len"><option value="all" data-en="Any">Semua</option><option value="short" data-en="5–6 days">5–6 hari</option><option value="mid" data-en="7–8 days">7–8 hari</option><option value="long" data-en="9 days or more">9 hari ke atas</option></select></label>
+        <label class="ff"><span data-en="Sort by">Susun ikut</span><select id="f-sort"><option value="price" data-en="Lowest price">Harga terendah</option><option value="price-d" data-en="Highest price">Harga tertinggi</option><option value="save" data-en="Biggest saving">Jimat paling banyak</option><option value="days" data-en="Shortest trip">Tempoh terpendek</option></select></label>
+      </div>
+      <div class="filters">
+        <div class="tabs" id="tabs"><button class="on" data-v="all" data-en="All">Semua</button><button data-v="asia" data-en="East Asia & Vietnam">Asia Timur & Vietnam</button><button data-v="mideast" data-en="Middle East & Egypt">Timur Tengah & Mesir</button><button data-v="europe" data-en="Europe & Morocco">Eropah & Maghribi</button></div>
+        <label class="budget"><span data-en="Budget up to">Bajet sehingga</span><input type="range" id="budget" min="3500" max="11500" step="100" value="11500"><b id="budget-v"></b></label>
+        <button class="reset" id="f-reset" data-en="Reset">Set semula</button>
+      </div>
     </div>
     <div class="grid" id="grid" data-compare="1"></div>
   </div>
@@ -74,7 +78,7 @@
 <div class="modal" id="cmp-modal" role="dialog" aria-modal="true" aria-labelledby="cmp-h"><div class="modal-box"><div class="modal-top"><h3 id="cmp-h" data-en="Compare packages">Banding pakej</h3><button id="cmp-x" data-en="Close ✕">Tutup ✕</button></div><div class="modal-body" id="cmp-body"></div></div></div>
 <section class="cta">
   <div class="wrap">
-    <div><h2 class="h2" data-en="Ready for take-off?">Sedia untuk berlepas?</h2><p data-en="Tell us where and when. A consultant replies during office hours.">Beritahu kami ke mana dan bila. Perunding kami membalas pada waktu pejabat.</p></div>
+    <div><h2 class="h2" data-en="Can't find a date that suits you?">Tak jumpa tarikh yang sesuai?</h2><p data-en="Tell us where and when. A consultant replies during office hours.">Beritahu kami ke mana dan bila. Perunding kami membalas pada waktu pejabat.</p></div>
     <div class="cta-btns"><a class="btn btn-wa" data-wa="Salam Amar Travel, saya ingin bertanya tentang pakej percutian.">WhatsApp</a><a class="btn btn-white" href="hubungi.html" data-en="Contact page">Halaman hubungi</a></div>
   </div>
 </section>
@@ -105,7 +109,7 @@
   </div>
 </aside>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Gambar"><button id="lb-x" aria-label="Tutup">✕</button><img id="lb-img" alt=""></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Gambar"><button id="lb-x" aria-label="Tutup">✕</button><button id="lb-pv" class="lb-a" aria-label="Sebelum">‹</button><img id="lb-img" alt=""><button id="lb-nx" class="lb-a" aria-label="Seterusnya">›</button></div>
 <script src="js/data.js"></script>
 <script src="js/site.js"></script>
 </body>

@@ -80,26 +80,36 @@ if ($("#search")) {
   DESTS.forEach((d) => $("#s-dest").insertAdjacentHTML("beforeend", `<option value="${d.id}" data-en="${d.en}">${d.name}</option>`));
   const go = (dest, budget, len) => { const p = new URLSearchParams(); if (dest !== "all") p.set("dest", dest); if (+budget < 99999) p.set("budget", budget); if (len !== "all") p.set("len", len); location.href = "pakej.html" + (p.toString() ? "?" + p : ""); };
   $("#search").addEventListener("submit", (e) => { e.preventDefault(); go($("#s-dest").value, $("#s-budget").value, $("#s-len").value); });
-  $(".quick").addEventListener("click", (e) => { const b = e.target.closest("[data-q]"); if (b) go(b.dataset.q, 99999, "all"); });
+  $("#quick").addEventListener("click", (e) => { const b = e.target.closest("[data-q]"); if (b) go(b.dataset.q, 99999, "all"); });
+  const sLen = { all: () => true, short: (x) => x.days <= 6, mid: (x) => x.days >= 7 && x.days <= 8, long: (x) => x.days >= 9 };
+  const sBtn = $("#search button[type=submit] span");
+  const live = () => { const d = $("#s-dest").value, n = TRIPS.filter((x) => (d === "all" || x.dest === d) && x.price <= +$("#s-budget").value && sLen[$("#s-len").value](x)).length;
+    sBtn.textContent = lang() === "en" ? (n ? `Show ${n} package${n > 1 ? "s" : ""}` : "No match yet") : (n ? `Lihat ${n} pakej` : "Tiada padanan"); };
+  const chips = () => { $("#quick").innerHTML = `<span>${lang() === "en" ? "Popular:" : "Carian popular:"}</span>` + ["japan", "turkey", "korea", "egypt", "europe"].map((id) => { const d = destOf(id); return `<button type="button" data-q="${id}"><span class="qi"><img src="${d.img}" alt=""></span>${dname(d)} <small>${rm(cheapest(id).price)}</small></button>`; }).join(""); };
+  $("#search").addEventListener("change", live); live(); chips(); rerender.push(live, chips);
 }
 
 /* ---------- departure board ---------- */
 if ($("#board-rows")) {
   const boardEl = $("#board-rows"), GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", ROWS = 5; let bnext = ROWS;
   const rowVals = (x) => [x.code, x.title.replace(/[•+]/g, " ").replace(/\s+/g, " "), dur(x), rm(x.price), x.was ? t("save") + rm(x.was - x.price) : t("open")];
+  const tiles = (s) => [...s.toUpperCase()].map((ch) => (ch === " " ? '<i class="sp">&nbsp;</i>' : `<i>${ch}</i>`)).join("");
+  const put = (el, s) => { if (el.classList.contains("s")) el.textContent = s; else el.innerHTML = tiles(s); };
   const makeRow = (x) => {
     const b = document.createElement("button"); b.className = "brow"; b.dataset.open = x.id; const v = rowVals(x);
-    b.innerHTML = `<span class="c">${v[0]}</span><span>${v[1]}</span><span>${v[2]}</span><span>${v[3]}</span><span class="s ${x.was ? "deal" : ""}">${v[4]}</span>`;
+    b.innerHTML = `<span class="c">${tiles(v[0])}</span><span>${tiles(v[1])}</span><span>${tiles(v[2])}</span><span>${tiles(v[3])}</span><span class="s ${x.was ? "deal" : ""}">${v[4]}</span><span class="go" aria-hidden="true">→</span>`;
     return b;
   };
   const flip = (el, text) => {
     const target = text.toUpperCase(); let f = 0; const total = 12;
     const tm = setInterval(() => { f++; const done = Math.floor((f / total) * target.length);
-      el.textContent = target.split("").map((ch, i) => (i < done || ch === " " ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join("");
-      if (f >= total) { el.textContent = text; clearInterval(tm); } }, 45);
+      put(el, target.split("").map((ch, i) => (i < done || ch === " " ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join(""));
+      if (f >= total) { put(el, text); clearInterval(tm); } }, 45);
   };
   const buildBoard = () => { boardEl.innerHTML = ""; TRIPS.slice(0, ROWS).forEach((x) => boardEl.appendChild(makeRow(x))); bnext = ROWS; };
   buildBoard(); rerender.push(buildBoard);
+  const clock = () => { $("#b-clock").textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Kuala_Lumpur" }); };
+  clock(); if (!isStatic) setInterval(clock, 1000);
   if (!reduce && !isStatic) setInterval(() => {
     const row = boardEl.children[bnext % ROWS], x = TRIPS[bnext % TRIPS.length]; bnext++;
     row.dataset.open = x.id; row.querySelector(".s").classList.toggle("deal", !!x.was);
@@ -151,6 +161,7 @@ if ($("#grid")) {
     grid.innerHTML = list.length ? list.map((x) => card(x, true)).join("") : `<div class="empty">${t("none")}</div>`;
     $("#count").innerHTML = `<b>${list.length}</b> / ${TRIPS.length} ${t("found")}`;
     $("#budget-v").textContent = rm(st.budget);
+    $$("#pk-fan img").forEach((im, i) => { const x = list[i]; im.hidden = !x; if (x) { im.src = x.img; im.alt = x.title; im.dataset.open = x.id; } });
   };
   // compare up to three
   const bar = $("#cmp-bar"), modal = $("#cmp-modal");
@@ -175,12 +186,13 @@ if ($("#grid")) {
   $("#cmp-open").onclick = () => {
     const xs = cmp.map((id) => TRIPS.find((x) => x.id === id));
     if (xs.length < 2) { $("#cmp-n").textContent = t("cmpMin"); return; }
-    const row = (label, f) => `<tr><th>${label}</th>${xs.map((x) => `<td>${f(x)}</td>`).join("")}</tr>`;
-    $("#cmp-body").innerHTML = `<table class="cmp"><tr><th></th>${xs.map((x) => `<td><img src="${x.img}" alt=""><b>${x.title}</b></td>`).join("")}</tr>
+    const min = Math.min(...xs.map((x) => x.price)), td = (x, h) => `<td${x.price === min ? ' class="best"' : ""}>${h}</td>`;
+    const row = (label, f) => `<tr><th>${label}</th>${xs.map((x) => td(x, f(x))).join("")}</tr>`;
+    $("#cmp-body").innerHTML = `<table class="cmp"><tr><th></th>${xs.map((x) => td(x, `${x.price === min ? `<span class="tag">${lang() === "en" ? "Lowest price" : "Harga terendah"}</span>` : ""}<img src="${x.img}" alt=""><b>${x.title}</b>`)).join("")}</tr>
       ${row(t("adult"), (x) => `<strong>${rm(x.price)}</strong>`)}${row(t("was"), (x) => (x.was ? `<s>${rm(x.was)}</s> (${t("save")}${rm(x.was - x.price)})` : "—"))}
       ${row(t("dur"), durLong)}${row(t("route"), (x) => (x.route.length ? x.route.join(" → ") : x.sub || "—"))}${row(t("hotel"), (x) => x.hotel || "—")}${row(t("meals"), (x) => x.meals || "—")}${row(t("season"), (x) => x.season || "—")}
       ${row(t("airline"), (x) => (x.options ? x.options.map((o) => `${o.label} ${rm(o.price)}`).join("<br>") : "—"))}
-      <tr><th></th>${xs.map((x) => `<td><button class="btn btn-navy" data-open="${x.id}">${t("view")}</button></td>`).join("")}</tr></table>`;
+      <tr><th></th>${xs.map((x) => td(x, `<button class="btn btn-navy" data-open="${x.id}">${t("view")}</button>`)).join("")}</tr></table>`;
     modal.classList.add("on");
   };
   $("#cmp-x").onclick = closeCmp; modal.addEventListener("click", (e) => { if (e.target === modal || e.target.closest("[data-open]")) closeCmp(); });
@@ -284,23 +296,40 @@ if ($("[data-count]") && !reduce && !isStatic && "IntersectionObserver" in windo
 }
 // lightbox for photos
 { const lb = $("#lb"); if (lb) {
+  let set = [], at = 0;
   const close = () => lb.classList.remove("on");
-  document.addEventListener("click", (e) => { const i = e.target.closest("img[data-lb]"); if (i) { $("#lb-img").src = i.src; $("#lb-img").alt = i.alt; lb.classList.add("on"); } });
-  lb.addEventListener("click", close); document.addEventListener("keydown", (e) => e.key === "Escape" && close());
+  const show = (i) => { at = (i + set.length) % set.length; $("#lb-img").src = set[at].src; $("#lb-img").alt = set[at].alt; };
+  document.addEventListener("click", (e) => { const i = e.target.closest("img[data-lb]"); if (!i) return; set = $$("img[data-lb]"); show(set.indexOf(i)); lb.classList.add("on"); $$(".lb-a").forEach((b) => (b.hidden = set.length < 2)); });
+  lb.addEventListener("click", (e) => { if (e.target.id === "lb-pv") show(at - 1); else if (e.target.id === "lb-nx") show(at + 1); else close(); });
+  document.addEventListener("keydown", (e) => { if (!lb.classList.contains("on")) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
 } }
 // segmented tabs that show one panel: buttons with data-v, panels with the same data-v
 const tabs = (bar, panels) => { if (!$(bar)) return null;
   const set = (v) => { $$(bar + " button").forEach((b) => { b.classList.toggle("on", b.dataset.v === v); b.setAttribute("aria-selected", b.dataset.v === v); }); $$(panels).forEach((p) => p.classList.toggle("on", p.dataset.v === v)); $$(panels + ".on iframe[data-src]").forEach((f) => { if (!f.getAttribute("src")) f.src = f.dataset.src; }); };
   $(bar).addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) set(b.dataset.v); }); return set; };
 const setOffice = tabs("#otabs", ".office"); if (setOffice && !isStatic) setOffice(location.hash === "#kb" ? "kb" : "kl");
-tabs("#ktabs", ".poslist");
+const setK = tabs("#ktabs", ".poslist");
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b && setK) setK(b.dataset.k); });
+// about: story timeline
+if ($("#st-years")) {
+  const ys = $$("#st-years button"); let si = 0;
+  const go = (i) => { si = Math.max(0, Math.min(ys.length - 1, i)); ys.forEach((b, k) => { b.classList.toggle("on", k === si); b.classList.toggle("done", k < si); b.setAttribute("aria-selected", k === si); });
+    $$(".st-p").forEach((p, k) => p.classList.toggle("on", k === si)); $("#st-fill").style.width = (si / ys.length) * 100 + "%"; $("#st-pv").disabled = si === 0; $("#st-nx").disabled = si === ys.length - 1; };
+  ys.forEach((b, k) => b.addEventListener("click", () => go(k)));
+  $("#st-pv").onclick = () => go(si - 1); $("#st-nx").onclick = () => go(si + 1); go(0);
+}
 // corporate services
 if ($("#svc-tabs")) {
   $("#svc-tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; $$("#svc-tabs button").forEach((x) => x.classList.toggle("on", x === b)); $$("#svc-panels .svc-p").forEach((p) => p.classList.toggle("on", p.dataset.i === b.dataset.i)); });
-  $("#svc-panels").addEventListener("click", (e) => { const b = e.target.closest("[data-quote]"); if (!b) return; const o = $$("#q-svc option").find((x) => x.textContent === b.dataset.quote); if (o) o.selected = true; $("#sebut-harga").scrollIntoView({ behavior: reduce || isStatic ? "instant" : "smooth" }); $("#qform [name=nama]").focus({ preventScroll: true }); });
+  $("#svc-panels").addEventListener("click", (e) => { const b = e.target.closest("[data-quote]"); if (!b) return; const o = $$("#qform input[name=svc]").find((x) => x.value === b.dataset.quote); if (o) o.checked = true; $("#sebut-harga").scrollIntoView({ behavior: reduce || isStatic ? "instant" : "smooth" }); $("#qform [name=nama]").focus({ preventScroll: true }); });
 }
-// core values
-if ($("#values")) $("#values").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) $$("#values button").forEach((x) => x.classList.toggle("on", x === b)); });
+// sections ease in as they scroll into view
+if (!reduce && !isStatic && "IntersectionObserver" in window) {
+  const els = $$("main section .head, main .grid, .svc-x, .spec, .vbox, .perks li, .st, .pass, .dtiles, .faqs, .office-cards > div, .testi img, .kgrid, .client-grid, .board, .promo, .usps li, .blog-list, .office");
+  els.forEach((n) => n.setAttribute("data-rv", "")); document.documentElement.classList.add("rv");
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  els.forEach((n) => io.observe(n));
+}
 // careers: choosing a position fills the form
 if ($("#kform")) {
   document.addEventListener("click", (e) => { const b = e.target.closest(".pos"); if (!b) return; $$(".pos").forEach((x) => x.classList.toggle("on", x === b)); const o = $$("#k-pos option").find((x) => x.textContent === b.dataset.pos); if (o) o.selected = true; $("#mohon").scrollIntoView({ behavior: reduce || isStatic ? "instant" : "smooth" }); $("#kform [name=nama]").focus({ preventScroll: true }); });

@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/v3.css">
 </head>
 <body data-page="tentang">
 <div class="note-bar" data-en='Design concept for a proposal, not the official website. Current website: <a href="https://amartrips.com/" target="_blank" rel="noopener">amartrips.com</a>'>Konsep reka bentuk untuk cadangan, bukan laman rasmi. Laman semasa: <a href="https://amartrips.com/" target="_blank" rel="noopener">amartrips.com</a></div>
@@ -42,112 +43,68 @@
 </header>
 
 <main id="top">
-<section class="page-hd split">
+
+<section class="hero-ab">
+  <img class="bg" src="assets/IMG_8777.jpg" alt="">
   <div class="wrap">
-    <div>
-      <p class="crumb"><a href="index.html" data-en="Home">Utama</a> / <span data-en="About us">Tentang kami</span></p>
-      <h1 data-en="Kembara anda, <i>amanah kami.</i>">Kembara anda, <i>amanah kami.</i></h1>
-      <p class="lead" data-en="Amar Travel &amp; Tours Sdn Bhd is a MOTAC-licensed, IATA-accredited travel agency and MATTA member, headquartered in Kuala Lumpur with a branch in Kota Bharu.">Amar Travel &amp; Tours Sdn Bhd ialah agensi pelancongan berlesen MOTAC, bertauliah IATA dan ahli MATTA, beribu pejabat di Kuala Lumpur dengan cawangan di Kota Bharu.</p>
-    </div>
-    <figure class="hd-ph"><img src="assets/IMG_8800.jpg" alt="Rombongan AmarTrips" data-lb><figcaption>Real adventures, real footage</figcaption></figure>
+    <p class="crumb light"><a href="index.html" data-en="Home">Utama</a> / <span data-en="About us">Tentang kami</span></p>
+    <h1>Kembara anda, <i>amanah kami.</i></h1>
+    <p class="lead" data-en="Amar Travel &amp; Tours Sdn Bhd is a MOTAC-licensed, IATA-accredited travel agency and MATTA member, headquartered in Kuala Lumpur with a branch in Kota Bharu.">Amar Travel &amp; Tours Sdn Bhd ialah agensi pelancongan berlesen MOTAC, bertauliah IATA dan ahli MATTA, beribu pejabat di Kuala Lumpur dengan cawangan di Kota Bharu.</p>
+    <div class="lic-row"><span><img src="assets/motac.png" alt="">MOTAC KPL 5523</span><span><img src="assets/iata.png" alt=""><em data-en="IATA accredited">Bertauliah IATA</em></span><span><img src="assets/matta.png" alt=""><em data-en="MATTA member">Ahli MATTA</em></span></div>
   </div>
+  <span class="yr" aria-hidden="true">1968</span>
 </section>
-<section class="legacy" id="kisah">
-  <div class="wrap legacy-grid">
-    <div>
-      <div class="kick" data-en="Our story">Kisah kami</div>
-      <h2 class="h2" data-en="From three staff in Kota Bharu, <i>to the whole world.</i>">Daripada tiga orang staf di Kota Bharu, <i>ke seluruh dunia.</i></h2>
-      <p data-en="Amar Travel & Tours began by selling airline tickets for group travel. Today it is an IATA-accredited agency with offices in Kuala Lumpur and Kota Bharu, and a group turnover above RM40 million a year.">Amar Travel &amp; Tours bermula dengan menjual tiket penerbangan untuk rombongan. Hari ini ia agensi bertauliah IATA dengan pejabat di Kuala Lumpur dan Kota Bharu, serta perolehan kumpulan melebihi RM40 juta setahun.</p>
-      <div class="lic">
-        <div><img src="assets/motac.png" alt="MOTAC"><span>MOTAC<br><b>KPL 5523</b></span></div>
-        <div><img src="assets/iata.png" alt="IATA"><span data-en="Accredited<br><b>agent</b>">Ejen<br><b>bertauliah</b></span></div>
-        <div><img src="assets/matta.png" alt="MATTA"><span data-en="MATTA<br><b>member</b>">Ahli<br><b>MATTA</b></span></div>
-      </div>
+
+<section class="story" id="kisah">
+  <div class="wrap">
+    <div class="head row"><div><div class="kick" data-en="Our story">Kisah kami</div><h2 class="h2" data-en="From three staff in Kota Bharu, <i>to the whole world.</i>">Daripada tiga orang staf di Kota Bharu, <i>ke seluruh dunia.</i></h2></div>
+      <div class="arrows"><button id="st-pv" aria-label="Sebelum">‹</button><button id="st-nx" aria-label="Seterusnya">›</button></div></div>
+    <div class="st">
+      <div class="st-years" id="st-years" role="tablist"><button role="tab" data-v="0" class="on" data-en="1968">1968</button><button role="tab" data-v="1" data-en="2004">2004</button><button role="tab" data-v="2" data-en="2012">2012</button><button role="tab" data-v="3" data-en="Today">Kini</button><i class="st-fill" id="st-fill"></i></div>
+      <div class="st-panels"><div class="st-p on" data-v="0"><b data-en="1968">1968</b><p data-en="Founder Mr. Gurbak Singh Pannu opens in Kota Bharu with three staff.">Pengasas, En. Gurbak Singh Pannu, membuka perniagaan di Kota Bharu dengan tiga orang staf.</p></div><div class="st-p" data-v="1"><b data-en="2004">2004</b><p data-en="The business expands into a full travel agency.">Perniagaan berkembang menjadi agensi pelancongan penuh.</p></div><div class="st-p" data-v="2"><b data-en="2012">2012</b><p data-en="AS World Vacation Sdn Bhd is formed for GSA, PSA and cargo.">AS World Vacation Sdn Bhd ditubuhkan untuk GSA, PSA dan kargo.</p></div><div class="st-p" data-v="3"><b data-en="Today">Kini</b><p data-en="Two offices, 28 airline partners, group turnover above RM40 million.">Dua pejabat, 28 rakan penerbangan, perolehan kumpulan melebihi RM40 juta.</p></div></div>
+      <figure class="st-ph"><img src="assets/IMG_8754.jpg" alt="Rombongan AmarTrips" data-lb><figcaption>Real adventures, real footage</figcaption></figure>
     </div>
-    <ol class="tl">
-      <li><b>1968</b><span data-en="Founder Mr. Gurbak Singh Pannu opens in Kota Bharu with three staff.">Pengasas, En. Gurbak Singh Pannu, membuka perniagaan di Kota Bharu dengan tiga orang staf.</span></li>
-      <li><b>2004</b><span data-en="The business expands into a full travel agency.">Perniagaan berkembang menjadi agensi pelancongan penuh.</span></li>
-      <li><b>2012</b><span data-en="AS World Vacation Sdn Bhd is formed for GSA, PSA and cargo.">AS World Vacation Sdn Bhd ditubuhkan untuk GSA, PSA dan kargo.</span></li>
-      <li><b data-en="Today">Kini</b><span data-en="Two offices, 28 airline partners, group turnover above RM40 million.">Dua pejabat, 28 rakan penerbangan, perolehan kumpulan melebihi RM40 juta.</span></li>
-    </ol>
   </div>
 </section>
 
-
-<section>
+<section class="band">
   <div class="wrap">
-    <div class="head"><div class="kick" data-en="At a glance">Sepintas lalu</div><h2 class="h2" data-en="The company in numbers">Syarikat dalam angka</h2></div>
+    <div class="kick" data-en="At a glance">Sepintas lalu</div>
     <div class="stats">
       <div><b data-count="1968" data-plain="1">1968</b><span data-en="year founded, in Kota Bharu">tahun ditubuhkan, di Kota Bharu</span></div>
       <div><b data-count="40" data-pre="RM" data-suf="j+">RM40j+</b><span data-en="group turnover a year">perolehan kumpulan setahun</span></div>
       <div><b data-count="28">28</b><span data-en="airline partners">rakan penerbangan</span></div>
       <div><b data-count="2">2</b><span data-en="offices: KL and Kota Bharu">pejabat: KL dan Kota Bharu</span></div>
     </div>
-    <div class="facts-grid">
-      <table class="ftable">
-        <tr><th data-en="Registered name">Nama berdaftar</th><td>Amar Travel &amp; Tours Sdn Bhd</td></tr>
-        <tr><th data-en="Company no.">No. syarikat</th><td>661080-X</td></tr>
-        <tr><th data-en="MOTAC licence">Lesen MOTAC</th><td>KPL 5523</td></tr>
-        <tr><th data-en="Founded">Ditubuhkan</th><td data-en="1968, Kota Bharu, Kelantan">1968, Kota Bharu, Kelantan</td></tr>
-        <tr><th data-en="Founder">Pengasas</th><td>Mr. Gurbak Singh Pannu</td></tr>
-        <tr><th data-en="Paid-up capital">Modal berbayar</th><td>RM1,000,000</td></tr>
-        <tr><th data-en="Sister company">Syarikat bersekutu</th><td data-en="AS World Vacation Sdn Bhd (GSA, PSA, cargo), since 2012">AS World Vacation Sdn Bhd (GSA, PSA, kargo), sejak 2012</td></tr>
-        <tr><th data-en="Airline partners">Rakan penerbangan</th><td data-en="28 airlines: 21 full-service, 7 low-cost">28 syarikat: 21 perkhidmatan penuh, 7 tambang rendah</td></tr>
-      </table>
-      <div>
-        <h3 class="h3" data-en="Core values">Nilai teras</h3>
-        <ol class="values" id="values">
-          <li><button class="on" data-en="Customer satisfaction">Kepuasan pelanggan</button></li>
-          <li><button data-en="Integrity">Integriti</button></li>
-          <li><button data-en="Quality">Kualiti</button></li>
-          <li><button data-en="Professionalism">Profesionalisme</button></li>
-          <li><button data-en="Teamwork">Kerja berpasukan</button></li>
-        </ol>
-        <p class="taglines"><span>Travel. Explore. Discover.</span><span>Experience life beyond the horizon.</span><span>Making travel dreams a reality.</span></p>
-      </div>
-    </div>
   </div>
 </section>
-<section class="why alt">
-  <div class="wrap why-grid">
+
+<section class="sec-cream">
+  <div class="wrap facts-grid">
     <div>
-      <div class="kick" data-en="Why Amar">Kenapa Amar</div>
-      <h2 class="h2" data-en="Kembara anda, <i>amanah kami.</i>">Kembara anda, <i>amanah kami.</i></h2>
-      <p class="lead" data-en="Ten things every Amar package comes with, so the price you see is the price you pay.">Sepuluh perkara yang ada pada setiap pakej Amar, supaya harga yang anda lihat ialah harga yang anda bayar.</p>
-      <figure class="why-ph"><img src="assets/group3.jpg" alt="Rombongan AmarTrips bersama banner AmarTrips.com"><figcaption>Real adventures, real footage</figcaption></figure>
+      <div class="head"><div class="kick" data-en="Company details">Butiran syarikat</div><h2 class="h2" data-en="Registered, licensed, accountable">Berdaftar, berlesen, bertanggungjawab</h2></div>
+      <dl class="spec"><div><dt data-en="Registered name">Nama berdaftar</dt><dd>Amar Travel &amp; Tours Sdn Bhd</dd></div><div><dt data-en="Company no.">No. syarikat</dt><dd>661080-X</dd></div><div><dt data-en="MOTAC licence">Lesen MOTAC</dt><dd>KPL 5523</dd></div><div><dt data-en="Founder">Pengasas</dt><dd>Mr. Gurbak Singh Pannu</dd></div><div><dt data-en="Paid-up capital">Modal berbayar</dt><dd>RM1,000,000</dd></div><div><dt data-en="Sister company">Syarikat bersekutu</dt><dd data-en="AS World Vacation Sdn Bhd, since 2012">AS World Vacation Sdn Bhd, sejak 2012</dd></div><div><dt data-en="Airline partners">Rakan penerbangan</dt><dd data-en="21 full-service, 7 low-cost">21 perkhidmatan penuh, 7 tambang rendah</dd></div><div><dt data-en="Memberships">Keahlian</dt><dd>IATA · MATTA</dd></div></dl>
     </div>
-    <ol class="usps">
-      <li><b>01</b><div><strong data-en="In business since 1968">Beroperasi sejak 1968</strong><span data-en="Started in Kota Bharu, now based in Kuala Lumpur.">Bermula di Kota Bharu, kini beribu pejabat di Kuala Lumpur.</span></div></li>
-      <li><b>02</b><div><strong data-en="Licensed company">Syarikat berlesen</strong><span>MOTAC KPL 5523, IATA, MATTA.</span></div></li>
-      <li><b>03</b><div><strong data-en="Commercial flights">Penerbangan komersial</strong><span data-en="Scheduled airlines, not charter.">Syarikat penerbangan berjadual, bukan sewa khas.</span></div></li>
-      <li><b>04</b><div><strong data-en="Muslim-friendly, halal meals">Mesra Muslim & makanan halal</strong><span data-en="Halal meals throughout the trip.">Makanan halal sepanjang perjalanan.</span></div></li>
-      <li><b>05</b><div><strong data-en="All-in: tipping and visa">All-in: tipping dan visa</strong><span data-en="Tipping and visa are already in the price.">Tipping dan visa sudah termasuk dalam harga.</span></div></li>
-      <li><b>06</b><div><strong data-en="Licensed guide, experienced leader">Tour guide berlesen</strong><span data-en="With an experienced tour leader.">Bersama tour leader berpengalaman.</span></div></li>
-      <li><b>07</b><div><strong data-en="Small groups">Kumpulan kecil</strong><span data-en="More attention, less waiting.">Lebih perhatian, kurang menunggu.</span></div></li>
-      <li><b>08</b><div><strong data-en="Family-friendly">Mesra keluarga</strong><span data-en="Child prices listed for each package.">Harga kanak-kanak disenaraikan pada pakej.</span></div></li>
-      <li><b>09</b><div><strong data-en="Rewards for returning travellers">Ganjaran peserta ulangan</strong><span data-en="Special discount or commission.">Diskaun istimewa atau komisen.</span></div></li>
-      <li><b>10</b><div><strong data-en="AmarTrips souvenir">Cenderahati AmarTrips</strong><span data-en="A small gift for every traveller.">Buah tangan untuk setiap peserta.</span></div></li>
-    </ol>
+    <div class="vbox">
+      <h3 class="h3" data-en="Core values">Nilai teras</h3>
+      <ul class="vchips"><li data-en="Customer satisfaction">Kepuasan pelanggan</li><li data-en="Integrity">Integriti</li><li data-en="Quality">Kualiti</li><li data-en="Professionalism">Profesionalisme</li><li data-en="Teamwork">Kerja berpasukan</li></ul>
+      <p class="taglines"><span>Travel. Explore. Discover.</span><span>Experience life beyond the horizon.</span><span>Making travel dreams a reality.</span></p>
+    </div>
   </div>
 </section>
-
-<div class="air"><div class="wrap"><small data-en="Strategic partners">Rakan strategik</small></div>
-  <div class="air-view"><div class="air-track" id="air-track"><img src="assets/air/mas.png" alt="Malaysia Airlines"><img src="assets/air/emerates.png" alt="Emirates"><img src="assets/air/qatar.png" alt="Qatar Airways"><img src="assets/air/turkish.png" alt="Turkish Airlines"><img src="assets/air/saudia.png" alt="Saudia"><img src="assets/air/singapore.png" alt="Singapore Airlines"><img src="assets/air/etihad_.png" alt="Etihad"><img src="assets/air/royalbrunei.png" alt="Royal Brunei"><img src="assets/air/korean.png" alt="Korean Air"><img src="assets/air/japan.png" alt="Japan Airlines"><img src="assets/air/airasia.png" alt="AirAsia"><img src="assets/air/batik.png" alt="Batik Air"><img src="assets/air/thai.png" alt="Thai Airways"><img src="assets/air/vietnam.png" alt="Vietnam Airlines"><img src="assets/air/oman.png" alt="Oman Air"><img src="assets/air/kuwait.png" alt="Kuwait Airways"><img src="assets/air/klm.png" alt="KLM"></div></div>
-</div>
-
 
 <section>
   <div class="wrap">
     <div class="head"><div class="kick" data-en="Our offices">Pejabat kami</div><h2 class="h2" data-en="Two offices, one team">Dua pejabat, satu pasukan</h2></div>
     <div class="office-cards">
-      <div><small data-en="Head office">Ibu pejabat</small><h3>Kuala Lumpur</h3><p>2nd Floor, No. 21, Jalan Kamunting, Off Jalan Dang Wangi, 50300 Kuala Lumpur</p><p><a href="tel:+60326927979">+603-2692 7979</a> · <a href="tel:+60123719979">+6012-371 9979</a></p><a class="more" href="hubungi.html" data-en="Map and directions →">Peta dan arah →</a></div>
+      <div><small data-en="Head office">Ibu pejabat</small><h3>Kuala Lumpur</h3><p>2nd Floor, No. 21, Jalan Kamunting, Off Jalan Dang Wangi, 50300 Kuala Lumpur</p><p><a href="tel:+60326927979">+603-2692 7979</a> · <a href="tel:+60123719979">+6012-371 9979</a></p><a class="more" href="hubungi.html#pejabat" data-en="Map and directions →">Peta dan arah →</a></div>
       <div><small data-en="Branch">Cawangan</small><h3>Kota Bharu</h3><p>No. 77, Bangunan Stadium, 15400 Kota Bharu, Kelantan</p><p data-en="Where the company began in 1968.">Tempat syarikat bermula pada 1968.</p><a class="more" href="hubungi.html#kb" data-en="Map and directions →">Peta dan arah →</a></div>
     </div>
   </div>
 </section>
 <section class="cta">
   <div class="wrap">
-    <div><h2 class="h2" data-en="Ready for take-off?">Sedia untuk berlepas?</h2><p data-en="Tell us where and when. A consultant replies during office hours.">Beritahu kami ke mana dan bila. Perunding kami membalas pada waktu pejabat.</p></div>
+    <div><h2 class="h2" data-en="Want to get to know us?">Nak kenal kami lebih dekat?</h2><p data-en="Tell us where and when. A consultant replies during office hours.">Beritahu kami ke mana dan bila. Perunding kami membalas pada waktu pejabat.</p></div>
     <div class="cta-btns"><a class="btn btn-wa" data-wa="Salam Amar Travel, saya ingin bertanya tentang pakej percutian.">WhatsApp</a><a class="btn btn-white" href="hubungi.html" data-en="Contact page">Halaman hubungi</a></div>
   </div>
 </section>
@@ -178,7 +135,7 @@
   </div>
 </aside>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Gambar"><button id="lb-x" aria-label="Tutup">✕</button><img id="lb-img" alt=""></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Gambar"><button id="lb-x" aria-label="Tutup">✕</button><button id="lb-pv" class="lb-a" aria-label="Sebelum">‹</button><img id="lb-img" alt=""><button id="lb-nx" class="lb-a" aria-label="Seterusnya">›</button></div>
 <script src="js/data.js"></script>
 <script src="js/site.js"></script>
 </body>

@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/v3.css">
 </head>
 <body data-page="home">
 <div class="note-bar" data-en='Design concept for a proposal, not the official website. Current website: <a href="https://amartrips.com/" target="_blank" rel="noopener">amartrips.com</a>'>Konsep reka bentuk untuk cadangan, bukan laman rasmi. Laman semasa: <a href="https://amartrips.com/" target="_blank" rel="noopener">amartrips.com</a></div>
@@ -78,19 +79,19 @@
 </section>
 
 <div class="search wrap">
-  <form id="search">
+  <form id="search"><span class="s-tab" data-en="Find a group package">Cari pakej kumpulan</span>
     <label class="sf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.900 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><span class="sl" data-en="Destination">Destinasi</span><select id="s-dest"><option value="all" data-en="Any destination">Semua destinasi</option></select></span></label>
     <label class="sf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h2"/></svg><span><span class="sl" data-en="Budget per person">Bajet seorang</span><select id="s-budget"><option value="99999" data-en="Any budget">Semua bajet</option><option value="4000" data-en="Under RM4,000">Bawah RM4,000</option><option value="5000" data-en="Under RM5,000">Bawah RM5,000</option><option value="7000" data-en="Under RM7,000">Bawah RM7,000</option><option value="9000" data-en="Under RM9,000">Bawah RM9,000</option></select></span></label>
     <label class="sf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><span class="sl" data-en="Length">Tempoh</span><select id="s-len"><option value="all" data-en="Any length">Semua tempoh</option><option value="short" data-en="5–6 days">5–6 hari</option><option value="mid" data-en="7–8 days">7–8 hari</option><option value="long" data-en="9 days or more">9 hari ke atas</option></select></span></label>
     <button class="btn btn-navy" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span data-en="Search packages">Cari pakej</span></button>
   </form>
-  <p class="quick"><span data-en="Popular searches:">Carian popular:</span> <button data-q="japan" data-en="Japan">Jepun</button><button data-q="turkey">Türkiye</button><button data-q="korea">Korea</button><button data-q="egypt" data-en="Egypt">Mesir</button><button data-q="europe" data-en="Europe">Eropah</button></p>
+  <p class="quick" id="quick"></p>
 </div>
 
 <section class="board-sec">
   <div class="wrap">
     <div class="board" aria-label="Papan berlepas">
-      <div class="board-top"><span data-en="Departures · Group packages">Berlepas · Pakej kumpulan</span><span>KUL · Amar Travel &amp; Tours</span></div>
+      <div class="board-top"><span data-en="Departures · Group packages">Berlepas · Pakej kumpulan</span><span class="b-clock"><span data-en="Kuala Lumpur time">Waktu Kuala Lumpur</span> <b id="b-clock">--:--:--</b></span></div>
       <div class="bcols"><span data-en="Code">Kod</span><span data-en="Package">Pakej</span><span data-en="Length">Tempoh</span><span data-en="From">Dari</span><span>Status</span></div>
       <div id="board-rows"></div>
     </div>
@@ -119,6 +120,16 @@
   </div>
 </section>
 
+<section class="dstrip-sec sec-cream">
+  <div class="wrap">
+    <div class="head row">
+      <div><div class="kick" data-en="Destinations">Destinasi pilihan</div><h2 class="h2" data-en="Ten countries, one trusted agency">Sepuluh destinasi, satu agensi dipercayai</h2></div>
+      <div class="arrows"><button id="ds-pv" aria-label="Sebelum">‹</button><button id="ds-nx" aria-label="Seterusnya">›</button><a class="more" href="destinasi.html" data-en="Route map →">Peta laluan →</a></div>
+    </div>
+  </div>
+  <div class="dstrip" id="dstrip" tabindex="0"></div>
+</section>
+
 <section class="why">
   <div class="wrap why-grid">
     <div>
@@ -139,39 +150,6 @@
       <li><b>09</b><div><strong data-en="Rewards for returning travellers">Ganjaran peserta ulangan</strong><span data-en="Special discount or commission.">Diskaun istimewa atau komisen.</span></div></li>
       <li><b>10</b><div><strong data-en="AmarTrips souvenir">Cenderahati AmarTrips</strong><span data-en="A small gift for every traveller.">Buah tangan untuk setiap peserta.</span></div></li>
     </ol>
-  </div>
-</section>
-
-
-<section class="dstrip-sec">
-  <div class="wrap">
-    <div class="head row">
-      <div><div class="kick" data-en="Destinations">Destinasi pilihan</div><h2 class="h2" data-en="Ten countries, one trusted agency">Sepuluh destinasi, satu agensi dipercayai</h2></div>
-      <div class="arrows"><button id="ds-pv" aria-label="Sebelum">‹</button><button id="ds-nx" aria-label="Seterusnya">›</button><a class="more" href="destinasi.html" data-en="Route map →">Peta laluan →</a></div>
-    </div>
-  </div>
-  <div class="dstrip" id="dstrip" tabindex="0"></div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <div class="band-top"><div><div class="kick" data-en="About us">Tentang kami</div><h2 class="h2" data-en="From three staff in Kota Bharu, <i>to the whole world.</i>">Daripada tiga orang staf di Kota Bharu, <i>ke seluruh dunia.</i></h2></div><a class="btn btn-white" href="tentang.html" data-en="Our story">Kisah kami</a></div>
-    <div class="stats">
-      <div><b data-count="1968" data-plain="1">1968</b><span data-en="year founded, in Kota Bharu">tahun ditubuhkan, di Kota Bharu</span></div>
-      <div><b data-count="40" data-pre="RM" data-suf="j+">RM40j+</b><span data-en="group turnover a year">perolehan kumpulan setahun</span></div>
-      <div><b data-count="28">28</b><span data-en="airline partners">rakan penerbangan</span></div>
-      <div><b data-count="2">2</b><span data-en="offices: KL and Kota Bharu">pejabat: KL dan Kota Bharu</span></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="head row"><div><div class="kick">Real adventures, real footage</div><h2 class="h2" data-en="Our travellers, <i>not stock photos.</i>">Peserta kami, <i>bukan gambar stok.</i></h2></div><a class="more" href="testimoni.html" data-en="Gallery and testimonials →">Galeri dan testimoni →</a></div>
-    <div class="foot-grid">
-      <figure><img src="assets/IMG_8777.jpg" alt="Rombongan Amar di Cappadocia" data-lb><figcaption>Cappadocia, Türkiye</figcaption></figure>
-      <div class="stack"><figure><img src="assets/IMG_8800.jpg" alt="Rombongan Amar" data-lb></figure><figure><img src="assets/IMG_8754.jpg" alt="Rombongan Amar" data-lb></figure></div>
-    </div>
   </div>
 </section>
 
@@ -225,7 +203,7 @@
   </div>
 </aside>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Gambar"><button id="lb-x" aria-label="Tutup">✕</button><img id="lb-img" alt=""></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Gambar"><button id="lb-x" aria-label="Tutup">✕</button><button id="lb-pv" class="lb-a" aria-label="Sebelum">‹</button><img id="lb-img" alt=""><button id="lb-nx" class="lb-a" aria-label="Seterusnya">›</button></div>
 <script src="js/data.js"></script>
 <script src="js/site.js"></script>
 </body>
